@@ -1,0 +1,55 @@
+.toolbar {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.example-button-row {
+    display: flex;
+    gap: 12px;
+    /* space between buttons */
+}
+
+.page {
+    display: grid;
+    grid-template-columns: 320px 1fr 280px;
+    gap: 16px;
+    padding: 16px;
+    background: #f5f7fa;
+}
+
+.card {
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.summary .row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+
+.summary .total {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e0e0e0;
+}

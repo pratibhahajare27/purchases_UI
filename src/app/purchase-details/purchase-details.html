@@ -1,0 +1,97 @@
+<div class="purchase-details-page">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h1>Purchase Details</h1>
+        <div class="actions">
+            <button mat-raised-button color="primary" class="me-2">
+                <mat-icon>edit</mat-icon> Edit
+            </button>
+            <button mat-raised-button color="warn">
+                <mat-icon>delete</mat-icon> Delete
+            </button>
+        </div>
+    </div>
+
+    <!-- Purchase Information -->
+    <mat-card class="info-card">
+        <mat-card-header>
+            <mat-card-title>Purchase Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="info-grid">
+                <div class="info-item">
+                    Purchase Date: <span class="info-value">22-12-2025</span>
+                </div>
+                <div class="info-item">
+                    Vendor Name: <span class="info-value">BHARAT</span>
+                </div>
+                <div class="info-item">
+                    Bill Number: <span class="info-value">101</span>
+                </div>
+                <div class="info-item">
+                    Bill Discount: <span class="info-value">0.00</span>
+                </div>
+                <div class="info-item">
+                    Net Total: <span class="info-value">4190.00</span>
+                </div>
+                <div class="info-item">
+                    Created Date: <span class="info-value">22-12-2025 12:40 PM</span>
+                </div>
+                <div class="info-item">
+                    Modified Date: <span class="info-value">22-12-2025 12:40 PM</span>
+                </div>
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Purchase Items Table -->
+    <mat-card class="items-card">
+        <mat-card-header>
+            <mat-card-title>Purchase Item Details</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <table mat-table [dataSource]="purchaseItems" class="mat-elevation-z2">
+
+                <!-- Columns -->
+                <ng-container matColumnDef="item">
+                    <th mat-header-cell *matHeaderCellDef>Item</th>
+                    <td mat-cell *matCellDef="let element">{{element.item}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="price">
+                    <th mat-header-cell *matHeaderCellDef>Price</th>
+                    <td mat-cell *matCellDef="let element">{{element.price }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="quantity">
+                    <th mat-header-cell *matHeaderCellDef>Quantity</th>
+                    <td mat-cell *matCellDef="let element">{{element.quantity}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="discount">
+                    <th mat-header-cell *matHeaderCellDef>Discount</th>
+                    <td mat-cell *matCellDef="let element">{{element.discount}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="total">
+                    <th mat-header-cell *matHeaderCellDef>Total</th>
+                    <td mat-cell *matCellDef="let element">{{element.total }}</td>
+                </ng-container>
+
+                <!-- Header & Row -->
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Footer Buttons -->
+    <div class="footer-buttons">
+        <button mat-stroked-button color="primary" (click)=" goToPurchasesearch()">← Back to List</button>
+        <button mat-stroked-button color="accent">Print</button>
+        <button mat-stroked-button color="accent">Export</button>
+        <button mat-raised-button color="warn" (click)=" goToPurchasesearch()">Close</button>
+    </div>
+</div>

@@ -1,0 +1,135 @@
+/* Root container */
+.purchase-details-page {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: #f5f6fa;
+    min-height: 100vh;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 30px;
+    color: #3c3c3c;
+}
+
+.actions button {
+    margin-left: 8px;
+    min-width: 100px;
+}
+
+/* Cards */
+mat-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.info-card mat-card-header,
+.items-card mat-card-header {
+    background-color: #1976d2;
+    color: white;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+mat-card-title {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* Purchase info grid */
+/* Info grid layout */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+}
+
+/* Each label + value container */
+.info-item {
+    background: #ffffff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 12px;
+    color: #555;
+}
+
+/* Value on second line */
+.info-item .info-value {
+    display: block;
+    /* moves value to next line */
+    margin-top: 3px;
+    font-weight: 500;
+    color: #333;
+    font-size: 15px;
+}
+
+
+
+.info-grid div {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th.mat-header-cell {
+    background-color: #e3f2fd;
+    font-weight: 500;
+    color: #1976d2;
+}
+
+td.mat-cell {
+    padding: 12px 8px;
+}
+
+tr.mat-row:hover {
+    background-color: #f1f5f9;
+    transition: 0.3s;
+}
+
+/* Footer buttons */
+.footer-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.footer-buttons button {
+    min-width: 120px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .actions button {
+        margin-left: 0;
+    }
+}

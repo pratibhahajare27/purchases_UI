@@ -1,0 +1,126 @@
+/* PAGE HEADER */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    margin: 15px;
+}
+
+.button-container mat-label {
+    font-size: 20px;
+    font-weight: 600;
+    color: #263238;
+}
+
+/* FILTER CARD */
+.filter-card {
+    margin-bottom: 22px;
+    border-radius: 14px;
+    margin: 15px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    margin-top: 15px;
+    margin: 10px;
+    padding-top: 10px;
+}
+
+
+
+/* CARD GRID */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 16px;
+    margin: 15px;
+}
+
+/* PURCHASE CARD */
+.purchase-card {
+    border-radius: 18px;
+    padding: 4px;
+    transition: all 0.25s ease;
+}
+
+.purchase-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+}
+
+/* CARD HEADER */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #0c1015;
+}
+
+.bill {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* AMOUNT */
+.amount {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1976D2;
+    ;
+}
+
+.mat-mdc-form-field-appearance-outline mat-datepicker-toggle mat-icon {
+    color: #1976D2;
+}
+
+
+/* CARD BODY */
+.card-body {
+    margin: 14px 0;
+    padding: auto;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #374151;
+}
+
+/* CARD ACTIONS */
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* EMPTY STATE */
+.empty-card {
+    text-align: center;
+    padding: 42px;
+    color: #e9ebed;
+}
+
+.empty-card mat-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+/* PAGINATION */
+.pagination-card {
+    margin-top: 18px;
+    border-radius: 12px;
+}

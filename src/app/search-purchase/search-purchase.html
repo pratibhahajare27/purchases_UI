@@ -1,0 +1,107 @@
+<!-- PAGE HEADER -->
+<div class="button-container">
+    <mat-label>Search Purchase</mat-label>
+    <button mat-button color="accent" (click)="goToPurchasedetails()">
+        <mat-icon>visibility</mat-icon>
+        View details
+    </button>
+</div>
+
+<!-- FILTER SECTION -->
+<mat-card class="filter-card">
+
+    <form [formGroup]="form" class="filters">
+
+        <mat-form-field appearance="outline">
+            <mat-label>Search by Bill / Vendor</mat-label>
+            <input matInput formControlName="search">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="sd" formControlName="startDate">
+            <mat-datepicker-toggle matSuffix [for]="sd"></mat-datepicker-toggle>
+            <mat-datepicker #sd></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="ed" formControlName="endDate">
+            <mat-datepicker-toggle matSuffix [for]="ed"></mat-datepicker-toggle>
+            <mat-datepicker #ed></mat-datepicker>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary">
+            <mat-icon>search</mat-icon>
+            Search
+        </button>
+
+        <button mat-stroked-button color="primary" (click)="goToPurchaseEntry()">
+            <mat-icon>add</mat-icon>
+            New Purchase
+        </button>
+
+    </form>
+
+</mat-card>
+
+<!-- PURCHASE CARD GRID -->
+<div class="card-grid" *ngIf="dataSource.length > 0">
+
+    <mat-card class="purchase-card" *ngFor="let r of dataSource">
+
+        <!-- CARD HEADER -->
+        <div class="card-header">
+            <div>
+                <h3>{{ r.vendor }}</h3>
+
+
+
+            </div>
+
+            <div class="amount">
+                ₹ {{ r.amount | number:'1.2-2' }}
+            </div>
+        </div>
+        <div style="margin-bottom: 5px; margin-top: 5px;">
+            <span class="bill">Bill No: {{ r.bill }}</span>
+        </div>
+        <mat-divider></mat-divider>
+
+        <!-- CARD BODY -->
+        <div class="card-body">
+            <div class="info">
+                <mat-icon color="primary">event</mat-icon>
+                {{ r.date }}
+            </div>
+        </div>
+
+        <!-- CARD ACTIONS -->
+        <div class="card-actions">
+            <button mat-stroked-button color="primary" (click)="goToPurchasedetails()">
+                <mat-icon>visibility</mat-icon>
+                View
+            </button>
+
+            <button mat-stroked-button color="accent">
+                <mat-icon>edit</mat-icon>
+                Edit
+            </button>
+        </div>
+
+    </mat-card>
+
+</div>
+
+<!-- EMPTY STATE -->
+<mat-card class="empty-card" *ngIf="dataSource.length === 0">
+    <mat-icon>search_off</mat-icon>
+    <p>No purchases found</p>
+</mat-card>
+
+<!-- PAGINATION -->
+<mat-card class="pagination-card">
+    <mat-paginator [length]="dataSource.length" [pageSize]="10" [pageSizeOptions]="[5, 10, 25]">
+    </mat-paginator>
+</mat-card>
